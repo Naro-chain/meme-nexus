@@ -9,13 +9,15 @@ from meme_nexus.utils.draw import plot_candlestick
 async def main():
     client = GeckoTerminalClient()
     try:
+        symbol = "SHELL"
+        timeframe = "minute"
+        aggregate = 15
         csv_path = "examples/draw_ohlcv.csv"
-        use_cache = False
+        use_cache = True
 
         if use_cache:
             ohlcv = pd.read_csv(csv_path, index_col=0)
         else:
-            timeframe, aggregate = "minute", 15
             ohlcv = await client.get_ohlcv(
                 "bsc",
                 "0x1d519280255d5d90f469f79dc8f5abe05f64429f",
@@ -33,7 +35,7 @@ async def main():
 
         img_path, mime_type, base64 = plot_candlestick(
             ohlcv,
-            "SHELL",
+            symbol,
             timeframe,
             aggregate=aggregate,
             is_save_file=True,
